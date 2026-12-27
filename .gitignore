@@ -1,0 +1,53 @@
+# Credentials, keys, tokens, secrets
+*.pem
+*.key
+*.pfx
+*.p12
+*.ppk
+*secret*
+!bots/secretary/
+!bots/secretary/SOUL.md
+!bots/secretary/MEMORY.template.md
+!bots/secretary/memory/
+!bots/secretary/memory/board.template.md
+!assets/avatars/secretary.jpg
+*token*
+*credential*
+.env
+.env.*
+ai-vault*
+*-accounts*
+orca-e2ee-keypair.json
+
+# Databases and SQLite runtime files
+*.db
+*.sqlite
+*.sqlite3
+*-wal
+*-shm
+
+# Orca-managed per-bot runtime/generated files (never overwrite or commit)
+bot.json
+AGENTS.md
+CLAUDE.md
+avatar.png
+.orca/
+bot-skill-copies.json
+
+# Personal / live bot memory & device inventory (templates only in repo)
+devices.md
+MEMORY.md
+board.md
+journal/
+.agent/
+
+# Backups & logs
+*.bak
+*.bak-*
+*.log
+*.tmp
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini

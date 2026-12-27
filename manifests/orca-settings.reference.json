@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "orcaVersion": "1.4.323",
+  "profile": {
+    "id": "local-default",
+    "type": "Personal",
+    "cloudLinked": true,
+    "installDirExample": "<ORCA_INSTALL_DIR>",
+    "botsDir": "%USERPROFILE%\\.orca\\bots",
+    "defaultWorkspaceDir": "%USERPROFILE%\\orca\\workspaces",
+    "workspaceRootExample": "<WORKSPACE_ROOT>"
+  },
+  "defaults": {
+    "defaultTuiAgent": "antigravity",
+    "agentDefaultSurface": "chat",
+    "localWindowsRuntimeDefault": "windows-host",
+    "botsEnabled": true,
+    "uiLanguage": "system",
+    "theme": "system",
+    "agentPermissionDefault": "full-access",
+    "nativeChatPermissionMode": "full-access"
+  },
+  "recoveryAndIdle": {
+    "nativeChatAutoContinueAfterUsageLimit": true,
+    "nativeChatResumeWorkOnRestart": true,
+    "nativeChatIdleCompaction": true,
+    "nativeChatIdleCompactionMinutes": 30
+  },
+  "workspaceAndCleanup": {
+    "nestWorkspaces": true,
+    "worktreeVisibilityDefaults": {
+      "external": "hide"
+    },
+    "workspaceCleanupPolicy": {
+      "botWorkspaces": true,
+      "merged": true,
+      "preserveUncommittedChanges": true
+    },
+    "deleteOrcaChatsWithWorkspace": true,
+    "deleteChatHistoryWithWorkspace": true,
+    "deleteAgentTranscriptsWithWorkspace": true
+  },
+  "agents": {
+    "active": [
+      "antigravity",
+      "codex",
+      "claude"
+    ],
+    "disabled": [
+      "grok",
+      "opencode",
+      "mimo-code",
+      "pi",
+      "gemini",
+      "cline",
+      "droid",
+      "qwen-code",
+      "codebuddy"
+    ],
+    "modelSelectionNote": "Run 'orca agent models' to inspect available model IDs and replace placeholders such as <primary-model>, <coding-model>, <review-model>, <claude-opus-model>, and <claude-sonnet-model>."
+  },
+  "pairedEnvironments": [
+    {
+      "name": "local",
+      "role": "Primary host running Orca Desktop, Antigravity, and Codex"
+    },
+    {
+      "name": "<remote-host>",
+      "exampleName": "remote-claude",
+      "role": "Optional remote paired host running Claude Code (<claude-opus-model> / <claude-sonnet-model>)"
+    }
+  ],
+  "bots": [
+    {
+      "repoDir": "bots/secretary",
+      "liveDirName": "bot",
+      "displayName": "小秘书",
+      "avatar": "assets/avatars/secretary.jpg",
+      "agent": "antigravity",
+      "permissionMode": "full-access",
+      "launch": {
+        "model": "<primary-model>",
+        "effort": "high"
+      },
+      "notifications": {
+        "needsYou": true,
+        "done": true,
+        "failed": true
+      },
+      "tidyUp": {
+        "enabled": false,
+        "time": null
+      }
+    },
+    {
+      "repoDir": "bots/netops",
+      "liveDirName": "bot-2",
+      "displayName": "全能网管",
+      "avatar": "assets/avatars/netops.jpg",
+      "agent": "antigravity",
+      "permissionMode": "full-access",
+      "launch": {
+        "model": "<primary-model>",
+        "effort": "high"
+      },
+      "notifications": {
+        "needsYou": true,
+        "done": true,
+        "failed": true
+      },
+      "tidyUp": {
+        "enabled": true,
+        "time": "05:30",
+        "scheduleNote": "Example time; adjust as needed"
+      }
+    },
+    {
+      "repoDir": "bots/dev-master",
+      "liveDirName": "bot-3",
+      "displayName": "开发大神",
+      "avatar": "assets/avatars/dev-master.jpg",
+      "agent": "antigravity",
+      "permissionMode": "full-access",
+      "launch": {
+        "model": "<primary-model>",
+        "effort": "high"
+      },
+      "notifications": {
+        "needsYou": true,
+        "done": true,
+        "failed": true
+      },
+      "tidyUp": {
+        "enabled": false,
+        "time": null
+      }
+    },
+    {
+      "repoDir": "bots/bot-manager",
+      "liveDirName": "bot-4",
+      "displayName": "BOT管家",
+      "avatar": "assets/avatars/bot-manager.jpg",
+      "agent": "antigravity",
+      "permissionMode": "full-access",
+      "launch": {
+        "model": "default",
+        "effort": "default"
+      },
+      "notifications": {
+        "needsYou": true,
+        "done": true,
+        "failed": true
+      },
+      "tidyUp": {
+        "enabled": false,
+        "time": null
+      }
+    }
+  ],
+  "externalSkillDependencies": [
+    {
+      "root": "~/.agents/skills",
+      "note": "Optional user-installed cross-agent skills (e.g., review workflow, remote host delegation, disk cleanup, test VM helper)",
+      "keySkills": []
+    },
+    {
+      "root": "~/.gemini/config/skills",
+      "note": "Optional Antigravity skills (e.g., orca-cli, orchestration, browser automation)",
+      "keySkills": []
+    },
+    {
+      "root": "~/.codex/skills",
+      "note": "Optional Codex skills",
+      "keySkills": []
+    }
+  ],
+  "automationTemplates": [
+    {
+      "name": "每周静默巡检",
+      "targetBot": "全能网管",
+      "rrule": "FREQ=WEEKLY;BYDAY=SA;BYHOUR=9;BYMINUTE=0",
+      "scheduleNote": "Example schedule; adjust as needed",
+      "timezone": "Asia/Shanghai",
+      "host": "self",
+      "runsIn": "new",
+      "resultsTo": "chat",
+      "doc": "automations/weekly-patrol.md"
+    }
+  ]
+}
